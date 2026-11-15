@@ -70,7 +70,7 @@ export const SKILLS: Skill[] = [
   { name: "Java", symbol: "Jv", family: "Languages", logo: "java", usedIn: [] },
   { name: "React", symbol: "Re", family: "Frontend", logo: "react", usedIn: ["QuickSync"] },
   { name: "Next.js", symbol: "Nx", family: "Frontend", logo: "nextjs", usedIn: [] },
-  { name: "Angular", symbol: "Ng", family: "Frontend", logo: "angular", usedIn: [] },
+  { name: "Angular", symbol: "Ng", family: "Frontend", logo: "angular", usedIn: ["Elunic"] },
   { name: "Node.js", symbol: "No", family: "Backend", logo: "nodejs", usedIn: ["KiwiKrave", "RateEat"] },
   { name: "NestJS", symbol: "Ne", family: "Backend", logo: "nestjs", usedIn: [] },
   { name: "Django", symbol: "Dj", family: "Backend", logo: "django", usedIn: ["QuickSync"] },
@@ -140,9 +140,9 @@ export const PROJECTS: Project[] = [
     kicker: "Lead Developer · Elunic, Germany",
     period: "2025 – 2026",
     description:
-      "Rebuilt document search inside an established enterprise codebase with BM25 and vector-based retrieval, about 92% faster than the SQL LIKE queries it replaced, then cut latency further with caching and query optimization.",
+      "Rebuilt document search inside an established enterprise codebase with BM25 and vector-based retrieval, about 92% faster than the SQL LIKE queries it replaced, then cut latency further with caching and query optimization. Built the Angular frontend from designs with SCSS.",
     features: ["~92% faster search", "BM25 + vector retrieval", "AI-powered features", "Promoted to Lead Developer"],
-    tech: ["BM25", "Vector search"],
+    tech: ["Angular", "BM25", "Vector search"],
     ui: "search",
   },
   {
@@ -297,7 +297,7 @@ export const PATH: Stop[] = [
     year: "2025",
     title: "Lead Developer",
     place: "Elunic · Germany",
-    detail: "Rebuilt enterprise search (~92% faster), shipped AI features, promoted to Lead Developer. Through Aug 2026.",
+    detail: "Rebuilt enterprise search (~92% faster), built the Angular frontend from designs with SCSS, shipped AI features, promoted to Lead Developer. Through Aug 2026.",
     kind: "work",
   },
 ];
