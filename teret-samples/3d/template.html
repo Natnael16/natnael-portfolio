@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teret 3D clay prototype</title>
+<meta name="claude:search" content="A real-time 3D clay-style animated story built in three.js: a boy named Yared watches a red caterpillar fall and climb a tree, with Amharic narration and bold synced captions. Press play to watch the short; toggle the stop-motion 12 fps look. Similar to a claymation TikTok short or a game cutscene.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Coustard:wght@900&family=Noto+Sans+Ethiopic:wght@700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6ead2,#1a110a);--ink:light-dark(#24140a,#fbefe0);--panel:light-dark(#fffaf0,#2a1c10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;overflow-x:clip}
+header{width:100%;max-width:980px;padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font:900 24px Coustard,serif;margin:0}
+header p{margin:0;font-size:14px;opacity:.8}
+main{flex:1;width:100%;max-width:980px;display:flex;gap:18px;padding:8px 16px 18px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+#stage{position:relative;height:min(78vh,860px);aspect-ratio:9/16;max-width:100%;background:#000;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px -20px #000a}
+#stage canvas{display:block;width:100%;height:100%}
+#cap{position:absolute;left:6%;right:6%;top:58%;text-align:center;color:#ffd84a;font:900 clamp(22px,4.6vh,42px)/1.05 Coustard,serif;-webkit-text-stroke:2px #3a1d05;paint-order:stroke fill;text-shadow:0 3px 0 #3a1d05;pointer-events:none}
+#am{position:absolute;left:6%;right:6%;top:69%;text-align:center;color:#fff;font:700 clamp(14px,2.4vh,22px)/1.35 "Noto Sans Ethiopic",sans-serif;text-shadow:0 2px 6px #000;pointer-events:none}
+#card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#24140acc;color:#ffd84a;opacity:0;pointer-events:none}
+#card b{font:900 clamp(34px,7vh,64px) Coustard,serif}#card span{font:700 clamp(18px,3vh,28px) "Noto Sans Ethiopic";color:#fff}
+#big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:0;background:#d2352b;color:#fff;font-size:34px;cursor:pointer;box-shadow:0 10px 30px #0008}
+#tag{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;opacity:.75;pointer-events:none}
+aside{flex:1 1 260px;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+button{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid light-dark(#e3cfa6,#4a3520);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:#d2352b;border-color:#d2352b;color:#fff}
+button:focus-visible{outline:3px solid #2f6fb5;outline-offset:2px}
+#bar{height:8px;border-radius:8px;background:light-dark(#e8d6b0,#3a2a18);overflow:hidden}#bar i{display:block;height:100%;width:0;background:#d2352b}
+.note{background:var(--panel);border-radius:16px;padding:14px 16px;font-size:15px}
+.note b{display:block;margin-bottom:4px}
+.note ul{margin:0;padding-left:18px}
+body.cap header,body.cap aside,body.cap #big{display:none}
+body.cap{background:#000}body.cap main{padding:0;max-width:none}
+body.cap #stage{height:1024px;width:576px;border-radius:0;box-shadow:none}
+</style>
+</head>
+<body>
+<header><h1>Teret · 3D clay test</h1><p>Real-time three.js scene, no AI video. Narration is a free open-source Amharic voice (test only).</p></header>
+<main>
+  <div id="stage">
+    <div id="cap"></div><div id="am"></div>
+    <div id="card"><b>Teret</b><span>ተረት · stories for kids</span></div>
+    <button id="big" aria-label="Play">▶</button>
+    <div id="tag">3D prototype · sample story</div>
+  </div>
+  <aside>
+    <div class="ctl">
+      <button id="play">Play</button>
+      <button id="restart">Restart</button>
+      <button id="twos" aria-pressed="true">Stop-motion 12 fps</button>
+    </div>
+    <div id="bar"><i></i></div>
+    <div class="note"><b>How it works</b>
+      <ul>
+        <li>Every shape is a 3D model with a clay material (matte, bumpy, thumbprints).</li>
+        <li>Each narration line has a start and end time; poses, camera cuts and captions are keyed to those times, so the sync is exact.</li>
+        <li>Stop-motion mode steps the animation 12 times a second, like real clay.</li>
+        <li>Because it runs live, it can pause for a question and react to the child.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+<audio id="aud" src="data:audio/mpeg;base64,__AUDIO__" preload="auto"></audio>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const LINES=__LINES__;
+const END=LINES[LINES.length-1].t1+2.9;
+const capMode=new URLSearchParams(location.search).has('capture');
+if(capMode)document.body.classList.add('cap');
+const stage=document.getElementById('stage');
+
+/* ---------- renderer ---------- */
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:capMode});
+renderer.setPixelRatio(capMode?1:Math.min(2,devicePixelRatio));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,9/16,0.05,80);
+const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(fit);ro.observe(stage);fit();
+
+/* sky */
+{const c=document.createElement('canvas');c.width=4;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#f6b766');gr.addColorStop(.55,'#ffe2a8');gr.addColorStop(1,'#fff1d2');g.fillStyle=gr;g.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;scene.background=t}
+scene.fog=new THREE.Fog(0xffe2b0,9,30);
+
+/* clay bump texture: grain + thumbprints */
+const bump=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,512,512);
+ let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<4000;i++){const v=110+r()*40|0;g.fillStyle=`rgb(${v},${v},${v})`;g.globalAlpha=.35;g.beginPath();g.arc(r()*512,r()*512,1+r()*3,0,7);g.fill()}
+ g.globalAlpha=.22;g.lineWidth=2;
+ for(let k=0;k<9;k++){const x=r()*512,y=r()*512,a=r()*6;for(let j=4;j<40;j+=5){g.strokeStyle=j%10?'#5a5a5a':'#a8a8a8';g.beginPath();g.ellipse(x,y,j,j*.75,a,0.3,2.6);g.stroke()}}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);return t})();
+const clay=(color,rep=2)=>{const m=new THREE.MeshStandardMaterial({color,roughness:.88,metalness:0,bumpMap:bump,bumpScale:4});return m};
+
+/* handmade lumps */
+const lumpy=(geo,amt=.02,seed=1)=>{const p=geo.attributes.position,n=geo.attributes.normal,v=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=Math.sin(v.x*7.1+seed)*Math.sin(v.y*8.3+seed*2)*Math.sin(v.z*6.7+seed*3);
+  p.setXYZ(i,v.x+n.getX(i)*k*amt,v.y+n.getY(i)*k*amt,v.z+n.getZ(i)*k*amt)}geo.computeVertexNormals();return geo};
+const M=(geo,mat,cast=true)=>{const m=new THREE.Mesh(geo,mat);m.castShadow=cast;m.receiveShadow=true;return m};
+const sph=(r,seg=32)=>new THREE.SphereGeometry(r,seg,Math.round(seg*.75));
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0xfff0d8,0x6f8a3a,1.1));
+const sun=new THREE.DirectionalLight(0xffd29a,2.6);sun.position.set(4,6,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:6,bottom:-3,near:1,far:25});sun.shadow.bias=-0.0006;sun.shadow.radius=4;scene.add(sun);
+const rim=new THREE.DirectionalLight(0xffb070,.8);rim.position.set(-4,3,-4);scene.add(rim);
+
+/* ground and hills */
+const grassM=clay(0x86a94a);
+const ground=M(lumpy(new THREE.CircleGeometry(30,96).rotateX(-Math.PI/2),.04,3),grassM,false);scene.add(ground);
+[[-6,-9,7,0x7fa34a],[3,-12,9,0x95b55a],[9,-8,6,0x86a94a],[-12,-14,10,0x9cba62]].forEach(([x,z,r,c],i)=>{
+ const h=M(lumpy(sph(r,48),.25,i+2),clay(c),false);h.scale.y=.35;h.position.set(x,-r*.1,z);scene.add(h)});
+/* church on hill */
+const church=new THREE.Group();
+church.add(M(lumpy(new THREE.CylinderGeometry(.8,.85,1,28),.02,5),clay(0xd9b98c)));
+const roof=M(lumpy(new THREE.ConeGeometry(1.05,.8,28),.02,6),clay(0x7a4a2a));roof.position.y=.9;church.add(roof);
+const crossM=clay(0xe0b03a);const c1=M(new THREE.BoxGeometry(.06,.45,.06),crossM);c1.position.y=1.5;const c2=M(new THREE.BoxGeometry(.26,.06,.06),crossM);c2.position.y=1.58;church.add(c1,c2);
+const door=M(new THREE.BoxGeometry(.28,.5,.05),clay(0x5a3418));door.position.set(0,-.2,.83);church.add(door);
+church.children[0].position.y=.0;church.position.set(-5.2,1.9,-9.5);church.scale.setScalar(1.3);scene.add(church);
+/* little bushes */
+[[-2.6,-1.5],[2.4,-2.2],[-3.6,1.2],[3.2,1.4],[1.6,-4],[-1.2,-3.4]].forEach(([x,z],i)=>{const b=M(lumpy(sph(.35+.1*(i%3)),.05,i),clay(i%2?0x5f8f3a:0x6fa24a));b.position.set(x,.2,z);b.scale.y=.8;scene.add(b)});
+
+/* tree */
+const TX=.8,TZ=0,TR=.28,TH=3.2;
+const tree=new THREE.Group();scene.add(tree);
+tree.add(M(lumpy(new THREE.CylinderGeometry(TR*.85,TR*1.25,TH,24,12),.03,8).translate(0,TH/2,0),clay(0x7a4a26)));
+const canopy=new THREE.Group();canopy.position.set(0,TH+.95,0);tree.add(canopy);
+[[0,0,0,1.15,0x4f8a3a],[-.9,-.2,.2,.85,0x5e9a44],[.9,-.15,-.1,.9,0x46803a],[.2,.55,-.2,.85,0x67a64c],[-.3,-.35,.7,.7,0x5a9442],[.6,-.4,.6,.65,0x6aa64e]].forEach(([x,y,z,r,c],i)=>{const b=M(lumpy(sph(r,40),.08,i+11),clay(c));b.position.set(x,y,z);canopy.add(b)});
+tree.position.set(TX,0,TZ);
+const fruit=M(lumpy(sph(.09),.01,4),clay(0xf2b52a));fruit.position.set(TX+Math.sin(-.55)*(TR*.95+.12),2.74,TZ+Math.cos(-.55)*(TR*.95+.12));scene.add(fruit);
+const stem=M(new THREE.CylinderGeometry(.01,.01,.12),clay(0x4a3018));stem.position.set(0,.1,0);fruit.add(stem);
+
+/* caterpillar */
+const cat=new THREE.Group();scene.add(cat);
+const segs=[];const catM=clay(0xd8322a);
+for(let i=0;i<7;i++){const s=M(lumpy(sph(i?.055:.065),.006,i),catM);cat.add(s);segs.push(s)}
+{const h=segs[0];const ew=clay(0xffffff),ep=clay(0x111111);
+ [-1,1].forEach(sx=>{const e=M(sph(.022,16),ew,false);e.position.set(sx*.028,.03,.045);h.add(e);const p=M(sph(.011,12),ep,false);p.position.set(sx*.03,.032,.064);h.add(p);
+  const an=M(new THREE.CylinderGeometry(.005,.005,.07),ep,false);an.position.set(sx*.02,.085,.0);an.rotation.z=-sx*.3;h.add(an)})}
+
+/* ---------- Yared ---------- */
+const skin=clay(0x8a5232),shawl=clay(0xf1ead8),pants=clay(0xd8c9a8),hairM=clay(0x24160c),dark=clay(0x1a0f08),white=clay(0xffffff);
+const Y={};const root=new THREE.Group();scene.add(root);Y.root=root;
+const body=M(lumpy(new THREE.LatheGeometry([[0,0],[.3,0],[.33,.14],[.3,.42],[.17,.62],[.06,.67]].map(p=>new THREE.Vector2(...p)),32),.012,2),shawl);
+body.position.y=.55;root.add(body);
+const band=M(new THREE.TorusGeometry(.31,.03,12,40),clay(0xb8322a));band.rotation.x=Math.PI/2;band.position.y=.86;band.scale.set(1,1,1);root.add(band);
+const gold=M(new THREE.TorusGeometry(.322,.014,10,40),clay(0xd8a83a));gold.rotation.x=Math.PI/2;gold.position.y=.82;root.add(gold);
+const legs=[-1,1].map(sx=>{const g=new THREE.Group();g.position.set(sx*.11,.56,0);const l=M(new THREE.CapsuleGeometry(.075,.36,6,14),pants);l.position.y=-.27;g.add(l);
+ const f=M(sph(.075,20),dark);f.scale.set(1,.6,1.5);f.position.set(0,-.53,.05);g.add(f);root.add(g);return g});
+const arms=[-1,1].map(sx=>{const g=new THREE.Group();g.position.set(sx*.25,1.08,0);const a=M(new THREE.CapsuleGeometry(.06,.3,6,14),shawl);a.position.y=-.2;g.add(a);
+ const h=M(sph(.065,20),skin);h.position.y=-.42;g.add(h);root.add(g);return g});
+const neck=M(new THREE.CylinderGeometry(.07,.08,.12,16),skin);neck.position.y=1.24;root.add(neck);
+const head=new THREE.Group();head.position.y=1.24;root.add(head);
+const HR=.28;const skull=M(lumpy(sph(HR,48),.006,3),skin);skull.position.y=.2;skull.scale.set(1,1.04,.96);head.add(skull);
+const face=new THREE.Group();face.position.y=.2;head.add(face);
+/* hair */
+{const n=110;for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.39996;const x=Math.cos(a)*r,z=Math.sin(a)*r;
+ if(y>.38||(z<.05&&y>-.35)){const b=M(sph(.055,12),hairM);b.position.set(x*HR*1.02,y*HR*1.05,z*HR*.98);face.add(b)}}}
+[-1,1].forEach(sx=>{const e=M(sph(.06,16),skin);e.scale.set(.6,1,.9);e.position.set(sx*.275,0,0);face.add(e)});
+const nose=M(sph(.045,16),skin);nose.position.set(0,-.03,.275);nose.scale.set(1,.85,1);face.add(nose);
+const eyes=[-1,1].map(sx=>{const g=new THREE.Group();g.position.set(sx*.1,.04,.23);const w=M(sph(.07,24),white,false);g.add(w);
+ const p=M(sph(.036,16),dark,false);p.position.set(0,0,.062);g.add(p);const hl=M(sph(.01,8),white,false);hl.position.set(.012,.014,.1);p.add(hl);face.add(g);return {g,p}});
+const brows=[-1,1].map(sx=>{const b=M(new THREE.CapsuleGeometry(.018,.075,4,10),dark,false);b.rotation.z=Math.PI/2;b.position.set(sx*.105,.15,.245);face.add(b);return b});
+const smile=M(new THREE.TorusGeometry(.065,.016,8,20,Math.PI),clay(0x4a1a12),false);smile.rotation.z=Math.PI;smile.position.set(0,-.1,.255);face.add(smile);
+const frown=M(new THREE.TorusGeometry(.055,.015,8,20,Math.PI),clay(0x4a1a12),false);frown.position.set(0,-.14,.25);face.add(frown);
+const mouth=M(sph(.05,16),clay(0x3a120c),false);mouth.position.set(0,-.12,.245);face.add(mouth);
+
+/* ---------- timeline helpers ---------- */
+const L=i=>LINES[i];
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const track=keys=>t=>{if(t<=keys[0][0])return keys[0][1];for(let i=1;i<keys.length;i++){const[a,va]=keys[i-1],[b,vb]=keys[i];if(t<=b){const k=keys[i][2]==='lin'?(t-a)/(b-a):ease((t-a)/(b-a));return va+(vb-va)*k}}return keys[keys.length-1][1]};
+const T0=L(0).t0,L1=L(1).t0,L2=L(2).t0,L3=L(3).t0,L4=L(4).t0,L5=L(5).t0,L6=L(6).t0,E6=L(6).t1;
+const yx=track([[0,-3.4],[3.9,-.55,'lin'],[L6+2.6,-.55],[END,-.9,'lin']]);
+const yz=track([[0,.6],[L6+2.6,.6],[END,-2.2,'lin']]);
+const walkA=track([[0,1],[3.7,1],[4.2,0],[L6+2.3,0],[L6+2.8,1]]);
+const rotY=track([[0,Math.PI/2],[3.6,Math.PI/2],[4.3,.25],[L6+2.2,.25],[L6+2.9,Math.PI*.92]]);
+const sitK=track([[0,0],[L2+.25,0],[L2+1.4,1],[L6+1.8,1],[L6+2.5,0]]);
+const mood=track([[0,.35],[L1,.3],[L1+.6,-.9],[L3,-.6],[L3+1.4,0],[L4,0],[L4+.3,-.6],[L5-.2,-.3],[L5+1.5,.4],[L6-.3,.6],[L6+.2,1]]);
+const brow=track([[0,0],[L1+.6,-1],[L3,-.6],[L3+1.4,1],[L4,.6],[L5+1.2,1],[L6+1.5,.5]]);
+const lookU=track([[0,0],[L3,0],[L3+.8,.85],[L4,.6],[L4+.3,.25],[L5,.5],[L5+2,1],[L6,.6],[L6+.4,0]]);
+const lookS=track([[0,0],[3.6,0],[L1,0],[L3,.0],[L3+.8,.7],[L6,.7],[L6+.4,0]]);
+const armR=track([[0,0],[L6+2.6,0],[L6+3.0,1],[END-1.2,1],[END-.6,0]]);
+const mouthO=track([[0,0],[L3+1.4,0],[L3+1.7,.8],[L3+2.4,0],[L5+1.6,0],[L5+1.9,.9],[L6,.9],[L6+.3,.5],[L6+1.6,.5],[L6+2,0]]);
+/* caterpillar height on trunk */
+const catH=track([[0,.45],[L3+.1,.45],[L3+2.2,1.3,'lin'],[L4+.15,1.3],[L4+.4,.42,'lin'],[L4+.7,.42],[L4+1.2,1.0,'lin'],[L4+1.25,1.0],[L4+1.5,.42,'lin'],[L4+1.7,.42],[L4+2.1,.9,'lin'],[L4+2.15,.9],[L4+2.4,.42,'lin'],[L5+.05,.42],[L5+2.1,2.6,'lin']]);
+const fruitS=track([[0,1],[L5+2.3,1],[L6-.1,0]]);
+
+/* shots */
+const S=(a,b,p0,p1,t0,t1)=>({a,b,p0:new THREE.Vector3(...p0),p1:new THREE.Vector3(...p1),t0:new THREE.Vector3(...t0),t1:new THREE.Vector3(...t1)});
+const shots=[
+ S(0,2.6,[.6,1.9,7.4],[.3,1.7,6.3],[-.8,1.2,0],[-.6,1.2,0]),
+ S(2.6,L1,[-1.6,1.35,3.4],[-.8,1.3,3.0],[-1.6,1.1,.6],[-.6,1.1,.6]),
+ S(L1,L2,[-.42,1.55,2.45],[-.45,1.5,2.2],[-.52,1.42,.6],[-.52,1.42,.6]),
+ S(L2,L3,[-1.7,1.25,3.1],[-1.35,1.1,2.7],[0,.95,.3],[0,.85,.3]),
+ S(L3,L3+2.1,[-1.25,.75,1.9],[-1.05,.85,1.7],[.7,1.2,.2],[.75,1.45,.2]),
+ S(L3+2.1,L4,[-.3,1.08,2.25],[-.34,1.05,2.0],[-.5,1.0,.6],[-.5,1.0,.6]),
+ Object.assign(S(L4,L5,[.0,1.0,1.75],[.1,1.0,1.55],[.72,.8,.25],[.72,.8,.25]),{follow:1}),
+ Object.assign(S(L5,L5+1.9,[-.05,1.3,2.1],[.0,2.3,1.9],[.72,1.3,.25],[.72,2.4,.25]),{follow:1}),
+ S(L5+1.9,L6,[.2,2.8,1.45],[.25,2.78,1.25],[.74,2.66,.3],[.74,2.66,.3]),
+ S(L6,L6+1.9,[-.3,1.08,2.2],[-.34,1.05,1.95],[-.5,1.0,.6],[-.5,1.0,.6]),
+ S(L6+1.9,END+1,[0,1.5,3.6],[.5,2.3,6.8],[-.5,1.0,0],[-.9,1.2,-1.8])
+];
+/* captions */
+const chunks=[];LINES.forEach(l=>{const w=l.en.split(' ');const groups=[];for(let i=0;i<w.length;){const n=w.length-i===4?2:Math.min(3,w.length-i);groups.push(w.slice(i,i+n).join(' '));i+=n}
+ const tot=w.length;let acc=0;groups.forEach(g=>{const n=g.split(' ').length;const a=l.t0+(l.t1-l.t0)*acc/tot;acc+=n;chunks.push([a,l.t0+(l.t1-l.t0)*acc/tot+.15,g])})});
+const capEl=document.getElementById('cap'),amEl=document.getElementById('am'),card=document.getElementById('card');
+
+let twos=true;
+const v=new THREE.Vector3();
+function pose(tr){
+ const t=twos?Math.floor(tr*12)/12:tr;
+ /* Yared */
+ const w=walkA(t),sit=sitK(t),ph=t*7.5;
+ root.position.set(yx(t),Math.abs(Math.sin(ph))*.04*w-sit*.42,yz(t));root.rotation.y=rotY(t);
+ legs.forEach((g,i)=>{g.rotation.x=Math.sin(ph+(i?Math.PI:0))*.55*w-sit*Math.PI/2});
+ const ar=armR(t);
+ arms.forEach((g,i)=>{g.rotation.x=Math.sin(ph+(i?0:Math.PI))*.45*w-sit*.7;g.rotation.z=(i?1:-1)*(.08+sit*.1)});
+ arms[1].rotation.z+=ar*2.5+Math.sin(t*9)*.25*ar;arms[1].rotation.x*=1-ar;
+ const lu=lookU(t),ls=lookS(t);head.rotation.x=-lu*.45;head.rotation.y=ls*.5;head.rotation.z=Math.sin(t*1.3)*.03;
+ eyes.forEach(e=>{e.p.position.set(ls*.02,lu*.024,.062)});
+ const blink=((t%3.4)<.12)||((t%5.1)>4.98)?.12:1;eyes.forEach(e=>e.g.scale.y=blink);
+ const m=mood(t),b=brow(t),mo=mouthO(t);
+ brows.forEach((br,i)=>{const s=i?1:-1;br.position.y=.15+b*.025;br.rotation.z=Math.PI/2+s*(m<0?-m*.35:0)-s*(b<0?-b*.1:0)});
+ smile.scale.setScalar(Math.max(.001,m));frown.scale.setScalar(Math.max(.001,-m));mouth.scale.set(1,Math.max(.001,mo)*.9,.6);
+ /* caterpillar */
+ const h=catH(t),dh=(catH(t+.08)-catH(t-.08));const moving=Math.min(1,Math.abs(dh)*6),falling=dh<-.05;
+ const ang=-.55;
+ segs.forEach((s,i)=>{const hh=Math.max(.05,h-i*.105*(falling?1.3:1));const r=TR*(1.25-.4*hh/TH)+.06;
+  const bulge=Math.max(0,Math.sin(t*12-i*.9))*.05*moving*(falling?0:1);const a=ang+Math.sin(i*.9+t*3)*.1*(1-moving*.5)+(falling?Math.sin(i+t*20)*.25:0);
+  s.position.set(TX+Math.sin(a)*(r+bulge),hh,TZ+Math.cos(a)*(r+bulge));});
+ segs[0].lookAt(v.set(TX+Math.sin(ang)*3,h+.4,TZ+Math.cos(ang)*3));
+ fruit.scale.setScalar(Math.max(.001,fruitS(t)));
+ canopy.rotation.z=Math.sin(t*.9)*.02;canopy.rotation.x=Math.sin(t*.7)*.015;
+ /* camera */
+ const s=shots.find(s=>tr>=s.a&&tr<s.b)||shots[shots.length-1];const k=ease((t-s.a)/(s.b-s.a))*.85+(t-s.a)/(s.b-s.a)*.15;
+ cam.position.lerpVectors(s.p0,s.p1,k);v.lerpVectors(s.t0,s.t1,k);if(s.follow){const fy=h-.15;cam.position.y+=fy-v.y;v.y=fy}cam.lookAt(v);
+ /* text */
+ const c=chunks.find(c=>tr>=c[0]&&tr<c[1]);capEl.textContent=c?c[2]:'';
+ const l=LINES.find(l=>tr>=l.t0-.1&&tr<l.t1+.3);amEl.textContent=l?l.am:'';
+ card.style.opacity=ease((tr-(E6+1.2))/.6);
+ renderer.render(scene,cam);
+}
+window.renderAt=t=>{pose(t);return true};
+
+/* playback */
+const aud=document.getElementById('aud'),big=document.getElementById('big'),playB=document.getElementById('play'),bar=document.querySelector('#bar i');
+let playing=false,clock0=0,useAudio=true;
+const now=()=>useAudio&&!aud.paused?aud.currentTime:(performance.now()-clock0)/1000;
+function loop(){if(!playing)return;const t=now();pose(Math.min(t,END));bar.style.width=Math.min(100,t/END*100)+'%';if(t>=END){playing=false;playB.textContent='Play';big.hidden=false;return}requestAnimationFrame(loop)}
+async function play(){big.hidden=true;playing=true;playB.textContent='Pause';try{await aud.play();useAudio=true}catch(e){useAudio=false;clock0=performance.now()-aud.currentTime*1000}loop()}
+function pause(){playing=false;aud.pause();playB.textContent='Play'}
+big.addEventListener('click',()=>{if(aud.currentTime>=END-.1)aud.currentTime=0;play()});
+playB.addEventListener('click',()=>playing?pause():play());
+document.getElementById('restart').addEventListener('click',()=>{aud.currentTime=0;clock0=performance.now();play()});
+const tw=document.getElementById('twos');tw.addEventListener('click',()=>{twos=!twos;tw.setAttribute('aria-pressed',twos);if(!playing)pose(aud.currentTime||3.2)});
+pose(capMode?0:3.2);
+window.__ready=true;
+}
+</script>
+</body>
+</html>
