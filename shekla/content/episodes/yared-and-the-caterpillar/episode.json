@@ -1,0 +1,793 @@
+{
+ "format": "shekla.episode/0.1",
+ "id": "yared-and-the-caterpillar",
+ "title": {
+  "en": "Yared and the Caterpillar",
+  "am": "ያሬድና ትሏ"
+ },
+ "status": "prototype",
+ "approvals": {
+  "script": null,
+  "church": null
+ },
+ "sources": [
+  {
+   "id": "gedle-yared",
+   "title": "Life of Saint Yared (Gedle Yared) and the Synaxarium (Sinksar)",
+   "ref": "Commemoration of Saint Yared; the caterpillar episode. Exact edition and page to be set by the church advisor.",
+   "rights": "oral-tradition",
+   "note": "Prototype wording written by the team from the widely told version. Must be checked against the chosen edition before release."
+  }
+ ],
+ "narration": {
+  "src": "narration.mp3",
+  "voice": "Meta MMS open-source Amharic voice. Prototype only: its licence is non-commercial, so releases use a recorded human narrator.",
+  "lines": [
+   {
+    "id": "L0",
+    "t0": 0.6,
+    "t1": 4.6,
+    "am": "ከብዙ ጊዜ በፊት ያሬድ የሚባል ልጅ ነበር።",
+    "en": "Long ago, there was a boy named Yared.",
+    "source": "gedle-yared"
+   },
+   {
+    "id": "L1",
+    "t0": 4.95,
+    "t1": 7.238,
+    "am": "ትምህርቱ ከብዶት አዘነ።",
+    "en": "His lessons were hard, and he felt sad.",
+    "source": "gedle-yared"
+   },
+   {
+    "id": "L2",
+    "t0": 7.588,
+    "t1": 10.196,
+    "am": "ከአንድ ትልቅ ዛፍ ሥር ተቀመጠ።",
+    "en": "He sat down under a big tree.",
+    "source": "gedle-yared"
+   },
+   {
+    "id": "L3",
+    "t0": 10.546,
+    "t1": 14.85,
+    "am": "አንዲት ትንሽ ትል ዛፉ ላይ ለመውጣት ስትሞክር አየ።",
+    "en": "He saw a tiny caterpillar trying to climb the tree.",
+    "source": "gedle-yared"
+   },
+   {
+    "id": "L4",
+    "t0": 15.2,
+    "t1": 17.696,
+    "am": "ትሏ ስድስት ጊዜ ወደቀች።",
+    "en": "The caterpillar fell six times.",
+    "source": "gedle-yared"
+   },
+   {
+    "id": "L5",
+    "t0": 18.046,
+    "t1": 21.182,
+    "am": "በሰባተኛው ግን ጫፉ ደረሰች!",
+    "en": "But on the seventh try, it reached the top!",
+    "source": "gedle-yared"
+   },
+   {
+    "id": "L6",
+    "t0": 21.532,
+    "t1": 26.028,
+    "am": "ያሬድ ፈገግ አለ፤ ተነስቶም ወደ ትምህርት ቤት ተመለሰ።",
+    "en": "Yared smiled, stood up, and went back to school.",
+    "source": "gedle-yared"
+   }
+  ]
+ },
+ "set": "meadow-church",
+ "cast": [
+  {
+   "id": "yared",
+   "character": "saint-yared-child"
+  },
+  {
+   "id": "cat",
+   "character": "caterpillar"
+  }
+ ],
+ "blocking": {
+  "yared": {
+   "path": [
+    [
+     0,
+     -3.4,
+     0.6,
+     1.5708
+    ],
+    [
+     3.6,
+     -0.77,
+     0.6,
+     1.5708,
+     "lin"
+    ],
+    [
+     4.3,
+     -0.55,
+     0.6,
+     0.25
+    ],
+    [
+     "L6+4.4",
+     -0.55,
+     0.6,
+     0.25
+    ],
+    [
+     "L6+4.9",
+     -0.6,
+     0.5,
+     2.89
+    ],
+    [
+     "end",
+     -0.9,
+     -1.6,
+     2.89,
+     "lin"
+    ]
+   ],
+   "clips": [
+    {
+     "at": 0,
+     "clip": "walk"
+    },
+    {
+     "at": 3.9,
+     "clip": "idle"
+    },
+    {
+     "at": "L2+0.25",
+     "clip": "sit_down"
+    },
+    {
+     "at": "L2+1.4",
+     "clip": "sit_idle"
+    },
+    {
+     "at": "L6+1.8",
+     "clip": "stand_up"
+    },
+    {
+     "at": "L6+2.6",
+     "clip": "wave"
+    },
+    {
+     "at": "L6+4.4",
+     "clip": "walk"
+    }
+   ],
+   "face": [
+    [
+     0,
+     {
+      "smile": 0.35
+     }
+    ],
+    [
+     "L1",
+     {
+      "smile": 0.3
+     }
+    ],
+    [
+     "L1+0.6",
+     {
+      "sad": 0.9,
+      "brow_down": 1
+     }
+    ],
+    [
+     "L3",
+     {
+      "sad": 0.6,
+      "brow_down": 0.6
+     }
+    ],
+    [
+     "L3+1.4",
+     {
+      "brow_up": 1
+     }
+    ],
+    [
+     "L3+1.7",
+     {
+      "brow_up": 0.9,
+      "surprise": 0.6,
+      "mouth_open": 0.8
+     }
+    ],
+    [
+     "L3+2.4",
+     {
+      "brow_up": 0.8
+     }
+    ],
+    [
+     "L4",
+     {
+      "brow_up": 0.6
+     }
+    ],
+    [
+     "L4+0.3",
+     {
+      "sad": 0.6,
+      "brow_up": 0.6
+     }
+    ],
+    [
+     "L5-0.2",
+     {
+      "sad": 0.3,
+      "brow_up": 0.8
+     }
+    ],
+    [
+     "L5+1.5",
+     {
+      "smile": 0.4,
+      "brow_up": 1
+     }
+    ],
+    [
+     "L5+1.9",
+     {
+      "smile": 0.6,
+      "smile_open": 0.9,
+      "brow_up": 1
+     }
+    ],
+    [
+     "L6",
+     {
+      "smile_open": 0.9,
+      "brow_up": 0.8
+     }
+    ],
+    [
+     "L6+0.3",
+     {
+      "smile": 1,
+      "smile_open": 0.5,
+      "brow_up": 0.6
+     }
+    ],
+    [
+     "L6+2",
+     {
+      "smile": 1,
+      "brow_up": 0.5
+     }
+    ]
+   ],
+   "look": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     3.6,
+     0,
+     0
+    ],
+    [
+     "L3",
+     0,
+     0
+    ],
+    [
+     "L3+0.8",
+     0.7,
+     0.85
+    ],
+    [
+     "L4",
+     0.7,
+     0.6
+    ],
+    [
+     "L4+0.3",
+     0.7,
+     0.25
+    ],
+    [
+     "L5",
+     0.7,
+     0.5
+    ],
+    [
+     "L5+2",
+     0.7,
+     1
+    ],
+    [
+     "L6",
+     0.7,
+     0.6
+    ],
+    [
+     "L6+0.4",
+     0,
+     0
+    ]
+   ]
+  },
+  "cat": {
+   "clips": [
+    {
+     "at": 0,
+     "clip": "idle"
+    },
+    {
+     "at": "L3+0.1",
+     "clip": "climb"
+    },
+    {
+     "at": "L4+0.15",
+     "clip": "fall"
+    },
+    {
+     "at": "L5+0.05",
+     "clip": "climb"
+    }
+   ],
+   "params": {
+    "height": [
+     [
+      0,
+      0.45
+     ],
+     [
+      "L3+0.1",
+      0.45
+     ],
+     [
+      "L3+2.2",
+      1.3,
+      "lin"
+     ],
+     [
+      "L4+0.15",
+      1.3
+     ],
+     [
+      "L4+0.4",
+      0.42,
+      "lin"
+     ],
+     [
+      "L4+0.7",
+      0.42
+     ],
+     [
+      "L4+1.2",
+      1.0,
+      "lin"
+     ],
+     [
+      "L4+1.25",
+      1.0
+     ],
+     [
+      "L4+1.5",
+      0.42,
+      "lin"
+     ],
+     [
+      "L4+1.7",
+      0.42
+     ],
+     [
+      "L4+2.1",
+      0.9,
+      "lin"
+     ],
+     [
+      "L4+2.15",
+      0.9
+     ],
+     [
+      "L4+2.4",
+      0.42,
+      "lin"
+     ],
+     [
+      "L5+0.05",
+      0.42
+     ],
+     [
+      "L5+2.1",
+      2.6,
+      "lin"
+     ]
+    ]
+   }
+  }
+ },
+ "setTracks": {
+  "fruit.scale": [
+   [
+    0,
+    1
+   ],
+   [
+    "L5+2.3",
+    1
+   ],
+   [
+    "L6-0.1",
+    0
+   ]
+  ]
+ },
+ "camera": [
+  {
+   "from": 0,
+   "to": 2.6,
+   "pos": [
+    [
+     0.6,
+     1.9,
+     7.4
+    ],
+    [
+     0.3,
+     1.7,
+     6.3
+    ]
+   ],
+   "look": [
+    [
+     -0.8,
+     1.2,
+     0
+    ],
+    [
+     -0.6,
+     1.2,
+     0
+    ]
+   ]
+  },
+  {
+   "from": 2.6,
+   "to": "L1",
+   "pos": [
+    [
+     -1.6,
+     1.35,
+     3.4
+    ],
+    [
+     -0.8,
+     1.3,
+     3.0
+    ]
+   ],
+   "look": [
+    [
+     -1.6,
+     1.1,
+     0.6
+    ],
+    [
+     -0.6,
+     1.1,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "pos": [
+    [
+     -0.42,
+     1.55,
+     2.45
+    ],
+    [
+     -0.45,
+     1.5,
+     2.2
+    ]
+   ],
+   "look": [
+    [
+     -0.52,
+     1.42,
+     0.6
+    ],
+    [
+     -0.52,
+     1.42,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "pos": [
+    [
+     -1.7,
+     1.25,
+     3.1
+    ],
+    [
+     -1.35,
+     1.1,
+     2.7
+    ]
+   ],
+   "look": [
+    [
+     0,
+     0.95,
+     0.3
+    ],
+    [
+     0,
+     0.85,
+     0.3
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L3+2.1",
+   "pos": [
+    [
+     -1.25,
+     0.75,
+     1.9
+    ],
+    [
+     -1.05,
+     0.85,
+     1.7
+    ]
+   ],
+   "look": [
+    [
+     0.7,
+     1.2,
+     0.2
+    ],
+    [
+     0.75,
+     1.45,
+     0.2
+    ]
+   ]
+  },
+  {
+   "from": "L3+2.1",
+   "to": "L4",
+   "pos": [
+    [
+     -0.3,
+     1.08,
+     2.25
+    ],
+    [
+     -0.34,
+     1.05,
+     2.0
+    ]
+   ],
+   "look": [
+    [
+     -0.5,
+     1.0,
+     0.6
+    ],
+    [
+     -0.5,
+     1.0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "pos": [
+    [
+     0.0,
+     1.0,
+     1.75
+    ],
+    [
+     0.1,
+     1.0,
+     1.55
+    ]
+   ],
+   "look": [
+    [
+     0.72,
+     0.8,
+     0.25
+    ],
+    [
+     0.72,
+     0.8,
+     0.25
+    ]
+   ],
+   "follow": "cat"
+  },
+  {
+   "from": "L5",
+   "to": "L5+1.9",
+   "pos": [
+    [
+     -0.05,
+     1.3,
+     2.1
+    ],
+    [
+     0.0,
+     2.3,
+     1.9
+    ]
+   ],
+   "look": [
+    [
+     0.72,
+     1.3,
+     0.25
+    ],
+    [
+     0.72,
+     2.4,
+     0.25
+    ]
+   ],
+   "follow": "cat"
+  },
+  {
+   "from": "L5+1.9",
+   "to": "L6",
+   "pos": [
+    [
+     0.2,
+     2.8,
+     1.45
+    ],
+    [
+     0.25,
+     2.78,
+     1.25
+    ]
+   ],
+   "look": [
+    [
+     0.74,
+     2.66,
+     0.3
+    ],
+    [
+     0.74,
+     2.66,
+     0.3
+    ]
+   ]
+  },
+  {
+   "from": "L6",
+   "to": "L6+1.9",
+   "pos": [
+    [
+     -0.3,
+     1.08,
+     2.2
+    ],
+    [
+     -0.34,
+     1.05,
+     1.95
+    ]
+   ],
+   "look": [
+    [
+     -0.5,
+     1.0,
+     0.6
+    ],
+    [
+     -0.5,
+     1.0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L6+1.9",
+   "to": "end",
+   "pos": [
+    [
+     0,
+     1.5,
+     3.6
+    ],
+    [
+     0.5,
+     2.3,
+     6.8
+    ]
+   ],
+   "look": [
+    [
+     -0.5,
+     1.0,
+     0
+    ],
+    [
+     -0.9,
+     1.2,
+     -1.8
+    ]
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "at": "L4.end+0.15",
+   "type": "predict",
+   "buddy": "gobez",
+   "prompt": {
+    "en": "Will the caterpillar give up?",
+    "am": "ትሏ ተስፋ ትቆርጥ ይሆን?"
+   },
+   "choices": [
+    {
+     "en": "Yes, it will stop",
+     "am": "አዎ፣ ታቆማለች"
+    },
+    {
+     "en": "No, it will try again",
+     "am": "አይ፣ እንደገና ትሞክራለች"
+    }
+   ]
+  },
+  {
+   "at": "L6.end+2.2",
+   "type": "question",
+   "buddy": "gobez",
+   "prompt": {
+    "en": "What did Yared learn from the caterpillar?",
+    "am": "ያሬድ ከትሏ ምን ተማረ?"
+   },
+   "choices": [
+    {
+     "en": "Never give up",
+     "am": "ተስፋ አለመቁረጥ"
+    },
+    {
+     "en": "Trees are tall",
+     "am": "ዛፎች ረጅም ናቸው"
+    }
+   ]
+  }
+ ],
+ "titleCard": {
+  "at": "L6.end+1.2",
+  "text": {
+   "en": "Never give up",
+   "am": "ተስፋ አትቁረጥ"
+  }
+ },
+ "end": "L6.end+2.9"
+}

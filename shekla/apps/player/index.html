@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shekla player</title>
+<link rel="icon" href="./brand/shekla-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,100&family=Noto+Sans+Ethiopic:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="./brand/shekla-mark.svg" alt=""><span>Shekla <i lang="am">ሸክላ</i></span></a>
+  <div><h1 id="title">Loading…</h1><p id="titleAm" lang="am"></p></div>
+</header>
+<main>
+  <div id="stage">
+    <div id="subs"><div id="cap"></div><div id="am" lang="am"></div></div>
+    <div id="card"><b id="cardT"></b><span id="cardA" lang="am"></span></div>
+    <div id="ask" hidden role="dialog" aria-labelledby="askQ">
+      <div class="buddy" aria-hidden="true">🐒</div>
+      <p class="who">Gobez asks</p>
+      <p id="askQ"></p>
+      <p id="askA" lang="am"></p>
+      <div id="askChoices"></div>
+      <button id="skipQ" class="link">Skip question</button>
+    </div>
+    <button id="big" aria-label="Play">▶</button>
+  </div>
+  <aside>
+    <div class="ctl">
+      <button id="play">Play</button>
+      <button id="restart">Restart</button>
+    </div>
+    <div id="tl" aria-label="Timeline: click to jump"></div>
+    <div class="ctl small">
+      <span class="lbl">Captions</span>
+      <button data-lang="en" aria-pressed="false">English</button>
+      <button data-lang="am" aria-pressed="false" lang="am">አማርኛ</button>
+      <button data-lang="both" aria-pressed="true">Both</button>
+    </div>
+    <div class="ctl small">
+      <button id="twos">Stop-motion 12 fps</button>
+      <button id="qs">Story questions</button>
+      <button id="prod" aria-pressed="false">Production view</button>
+    </div>
+    <section class="panel prodonly">
+      <h2>Production view</h2>
+      <dl>
+        <dt>Time</dt><dd id="now">0.0 s</dd>
+        <dt>Line</dt><dd id="line">—</dd>
+        <dt>Source</dt><dd id="src">—</dd>
+        <dt>Clips</dt><dd id="clips">—</dd>
+      </dl>
+      <h3>Cast</h3>
+      <ul id="cast"></ul>
+    </section>
+    <section class="panel">
+      <h2>How this plays</h2>
+      <p>This is not a video file. The episode is a script with timing, played live in a 3D clay world. Every move is locked to a narration line, so if the voice is recorded again, the animation follows.</p>
+    </section>
+  </aside>
+</main>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

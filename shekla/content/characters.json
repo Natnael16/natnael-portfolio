@@ -1,0 +1,132 @@
+{
+ "characters": [
+  {
+   "id": "saint-yared-child",
+   "name": {
+    "en": "Saint Yared (child)",
+    "am": "ቅዱስ ያሬድ (ሕፃን)"
+   },
+   "rig": "humanoid",
+   "model": null,
+   "clips": [],
+   "face": [],
+   "standIn": {
+    "skin": "#8a5232",
+    "robe": "#f1ead8",
+    "pants": "#d8c9a8",
+    "hair": "#24160c",
+    "trim": "#b8322a",
+    "trim2": "#d8a83a"
+   },
+   "approved": null,
+   "artist": "Deacon (Blender), pending"
+  },
+  {
+   "id": "saint-yared-adult",
+   "name": {
+    "en": "Saint Yared",
+    "am": "ቅዱስ ያሬድ"
+   },
+   "rig": "humanoid",
+   "model": null,
+   "clips": [],
+   "face": [],
+   "standIn": {
+    "skin": "#7d4a2c",
+    "robe": "#f4efe2",
+    "hair": "#1d120a",
+    "trim": "#b8322a",
+    "trim2": "#d8a83a"
+   },
+   "approved": null
+  },
+  {
+   "id": "saint-george",
+   "name": {
+    "en": "Saint George",
+    "am": "ቅዱስ ጊዮርጊስ"
+   },
+   "rig": "humanoid",
+   "model": null,
+   "clips": [],
+   "face": [],
+   "standIn": {
+    "skin": "#8a5232",
+    "robe": "#b8322a",
+    "trim": "#e6b23a",
+    "trim2": "#f1ead8",
+    "hair": "#24160c"
+   },
+   "approved": null
+  },
+  {
+   "id": "abune-teklehaimanot",
+   "name": {
+    "en": "Abune Teklehaimanot",
+    "am": "አቡነ ተክለ ሃይማኖት"
+   },
+   "rig": "humanoid",
+   "model": null,
+   "clips": [],
+   "face": [],
+   "standIn": {
+    "skin": "#7a4a2c",
+    "robe": "#e8dcc0",
+    "trim": "#6b4a2a",
+    "trim2": "#d8a83a",
+    "hair": "#e9e4d8"
+   },
+   "approved": null
+  },
+  {
+   "id": "abune-gebre-menfes-kidus",
+   "name": {
+    "en": "Abune Gebre Menfes Kidus",
+    "am": "አቡነ ገብረ መንፈስ ቅዱስ"
+   },
+   "rig": "humanoid",
+   "model": null,
+   "clips": [],
+   "face": [],
+   "standIn": {
+    "skin": "#6e4128",
+    "robe": "#f2efe6",
+    "trim": "#c9c2b0",
+    "trim2": "#d8a83a",
+    "hair": "#f4f1ea"
+   },
+   "approved": null
+  },
+  {
+   "id": "gobez",
+   "name": {
+    "en": "Gobez the gelada (story buddy)",
+    "am": "ጎበዝ"
+   },
+   "rig": "quadruped",
+   "model": null,
+   "clips": [],
+   "face": [],
+   "approved": null
+  },
+  {
+   "id": "caterpillar",
+   "name": {
+    "en": "The caterpillar",
+    "am": "ትሏ"
+   },
+   "rig": "caterpillar",
+   "model": null,
+   "clips": [
+    "idle",
+    "climb",
+    "fall"
+   ],
+   "face": [],
+   "standIn": {
+    "body": "#d8322a"
+   },
+   "approved": null
+  }
+ ]
+}

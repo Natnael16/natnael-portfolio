@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shekla Blender character guide</title>
+<meta name="claude:search" content="A character production guide for Blender artists making clay-style 3D saints for Shekla, a kids' storytelling app. It covers the pipeline from approved image to exported GLB, scale and orientation, polygon and texture budgets, skeleton bone names, facial shape keys, the animation list, props, naming and a delivery checklist. Similar to a game studio asset spec or art bible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Coustard:wght@900&family=Nunito:wght@400;700;800&family=Noto+Sans+Ethiopic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170f09);--ink:light-dark(#24140a,#fbefe0);--soft:light-dark(#6b5444,#c9b29c);--band:light-dark(#ffc83d,#3a2408);--bandink:light-dark(#24140a,#ffe2a0);--panel:light-dark(#fff4dc,#25180c);--line:light-dark(#efdcb8,#3c2a17);--red:#d2352b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Coustard,serif;font-weight:900;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:18px;margin:1em 0 .3em}
+p,li{max-width:70ch}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.lead{font-size:19px}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:0 auto;padding:8px max(5vw,16px)}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:8px 12px;border-radius:99px;background:var(--panel)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:20px}
+.flow div{background:#ffffffcc;color:#24140a;border-radius:16px;padding:14px}
+.flow b{display:block;color:var(--red)}
+section{border-top:2px solid var(--line)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel);font-weight:800}
+code{background:var(--panel);padding:1px 6px;border-radius:6px;font-size:.92em;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.box{background:var(--panel);border-radius:18px;padding:16px 18px}
+.chk{list-style:none;padding:0}
+.chk li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+.chk li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border:2px solid var(--red);border-radius:5px}
+.copy{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--red);color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer}
+.copy:focus-visible,a:focus-visible{outline:3px solid #2f6fb5;outline-offset:2px}
+[lang=am]{font-family:"Noto Sans Ethiopic",sans-serif}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Making Shekla's clay saints in Blender</h1>
+  <p class="lead">A guide for our 3D artist. Follow it and every saint you make drops straight into the Shekla player, walks, prays and smiles in time with the story, and stays the same in every episode.</p>
+  <p><b>First job:</b> Saint Yared, as a test, following the checklist at the bottom. Then Saint George, Abune Teklehaimanot and Abune Gebre Menfes Kidus.</p>
+  <div class="flow">
+    <div><b>1. Approve</b>Clay concept image signed off by the church advisor</div>
+    <div><b>2. Sculpt</b>Model in Blender (an AI base mesh is optional)</div>
+    <div><b>3. Rig</b>Standard skeleton with the bone names below</div>
+    <div><b>4. Face</b>Shape keys for blink, smile, sad and more</div>
+    <div><b>5. Animate</b>The action list, 24 fps, named exactly</div>
+    <div><b>6. Export</b>One .glb file, tested in a free viewer</div>
+  </div>
+</div></header>
+
+<nav><div class="scroll"><a href="#look">Look</a><a href="#scale">Scale</a><a href="#mesh">Mesh</a><a href="#rig">Skeleton</a><a href="#face">Face</a><a href="#anim">Animations</a><a href="#props">Props</a><a href="#export">Export</a><a href="#cast">First cast</a><a href="#check">Checklist</a></div></nav>
+
+<main>
+<section class="band" id="look"><div class="wrap">
+  <h2>The look: handmade clay, friendly, respectful</h2>
+  <div class="grid2">
+    <div><ul>
+      <li>Plasticine look: matte, soft rounded forms, slightly uneven, small thumbprints. Never glossy or plastic.</li>
+      <li>Big readable heads, round eyes, simple hands (4 fingers is fine), so emotions read on a phone and a TV.</li>
+      <li>Warm, earthy palette; white netela with woven red and gold borders; skin tones in warm browns.</li>
+      <li>Saints are gentle and dignified: kind faces, never scary, no jokes about holy things.</li>
+    </ul></div>
+    <div class="box"><b>Church review comes first</b><p style="margin:.4em 0 0">Each saint's concept image (front, side, three-quarter) is approved by our church advisor <i>before</i> sculpting starts. After approval the design is locked: any change to face, clothing or symbols needs a new review.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="scale"><div class="wrap">
+  <h2>Scale and direction: so every character fits the same world</h2>
+  <div class="tbl"><table class="stack"><thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Units</td><td>Metric, 1 unit = 1 metre</td><td>Matches the player</td></tr>
+    <tr><td>Adult saint height</td><td>1.6–1.8 m (child 1.2–1.4 m)</td><td>Characters stand together correctly</td></tr>
+    <tr><td>Origin</td><td>On the floor, between the feet</td><td>So we can place them on the ground</td></tr>
+    <tr><td>Facing</td><td>Blender −Y (front view, numpad 1)</td><td>The exporter turns this into the player's forward</td></tr>
+    <tr><td>Transforms</td><td>Apply all (Ctrl+A) before rigging</td><td>Avoids stretched or flipped parts</td></tr>
+    <tr><td>Rest pose</td><td>A-pose, arms about 45° down</td><td>Shoulders deform cleanly</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="mesh"><div class="wrap">
+  <h2>Mesh and textures: light enough for phones and TVs</h2>
+  <div class="grid2">
+    <div><ul>
+      <li>Main character: <b>15,000–40,000 triangles</b>; extras and animals 5,000–15,000.</li>
+      <li>Clean quads where it bends (shoulders, elbows, knees, mouth, eyes).</li>
+      <li>Eyes as separate spheres (so they can look around); eyelids part of the face.</li>
+      <li>Clothes can be part of the body mesh; long robes need enough loops to bend when sitting.</li>
+    </ul></div>
+    <div><ul>
+      <li>One material per main part (skin, cloth, hair, eyes) using <b>Principled BSDF only</b>; other shader nodes don't export.</li>
+      <li>Textures: base colour, normal and roughness, <b>2048 × 2048</b> max, PNG or JPG.</li>
+      <li>Bake the clay detail (thumbprints, tool marks) into the normal map; roughness around 0.8.</li>
+      <li>Name materials clearly: <code>yared_skin</code>, <code>yared_netela</code>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="rig"><div class="wrap">
+  <h2>Skeleton: use these exact bone names</h2>
+  <p>Standard humanoid names let us reuse one library of movements (walk, sit, pray) on every saint. Rigify is fine to animate with, but the exported deform bones must use these names. Mixamo's auto-rigger produces them automatically (without the <code>mixamorig:</code> prefix is fine too).</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Body part</th><th>Bones (left side shown, mirror for Right)</th></tr></thead><tbody>
+    <tr><td>Spine</td><td><code>Hips</code> → <code>Spine</code> → <code>Spine1</code> → <code>Spine2</code> → <code>Neck</code> → <code>Head</code></td></tr>
+    <tr><td>Arm</td><td><code>LeftShoulder</code> → <code>LeftArm</code> → <code>LeftForeArm</code> → <code>LeftHand</code></td></tr>
+    <tr><td>Fingers (optional)</td><td><code>LeftHandThumb1–3</code>, <code>LeftHandIndex1–3</code>, <code>LeftHandMiddle1–3</code></td></tr>
+    <tr><td>Leg</td><td><code>LeftUpLeg</code> → <code>LeftLeg</code> → <code>LeftFoot</code> → <code>LeftToeBase</code></td></tr>
+    <tr><td>Eyes</td><td><code>LeftEye</code>, <code>RightEye</code> (children of Head, so the eyes can aim)</td></tr>
+    <tr><td>Prop sockets</td><td><code>RightHandSocket</code>, <code>LeftHandSocket</code> (empty bones where staffs, spears and books attach)</td></tr>
+  </tbody></table></div>
+  <p>At most 4 bones influence each vertex. Test by bending each joint fully before animating.</p>
+</div></section>
+
+<section class="band" id="face"><div class="wrap">
+  <h2>Face: shape keys the story can drive</h2>
+  <p>No lip-sync is needed. The player mixes these shape keys (morph targets) to match the narration: sad on a sad line, a big smile at the happy ending. Each key goes from 0 (neutral) to 1 (full).</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Shape key name</th><th>What it does</th></tr></thead><tbody>
+    <tr><td><code>blink_L</code>, <code>blink_R</code></td><td>Eyelid fully closed</td></tr>
+    <tr><td><code>smile</code></td><td>Warm closed-mouth smile</td></tr>
+    <tr><td><code>smile_open</code></td><td>Big happy smile, teeth showing</td></tr>
+    <tr><td><code>sad</code></td><td>Mouth corners down, inner brows up</td></tr>
+    <tr><td><code>surprise</code></td><td>Brows up, eyes wide, small "oh" mouth</td></tr>
+    <tr><td><code>mouth_open</code></td><td>Mouth open (for "oh!", singing, calling)</td></tr>
+    <tr><td><code>brow_up</code>, <code>brow_down</code></td><td>Curious / concentrating</td></tr>
+    <tr><td><code>eyes_closed_peace</code></td><td>Calm closed eyes for prayer</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="anim"><div class="wrap">
+  <h2>Animations: one Blender action each, named exactly</h2>
+  <p>24 fps. Walk and idle loop and stay in place (no forward movement; the player moves the character). Keep them gentle and readable; the player adds the stop-motion stutter itself.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Action</th><th>Length</th><th>Loops?</th><th>Notes</th></tr></thead><tbody>
+    <tr><td><code>idle</code></td><td>3–4 s</td><td>Yes</td><td>Breathing, small weight shift</td></tr>
+    <tr><td><code>walk</code></td><td>1 s</td><td>Yes</td><td>Calm walk, in place</td></tr>
+    <tr><td><code>sit_down</code> / <code>sit_idle</code> / <code>stand_up</code></td><td>1.5 s / 3 s / 1.5 s</td><td>sit_idle yes</td><td>Sitting cross-legged on the ground</td></tr>
+    <tr><td><code>look_up</code></td><td>1 s</td><td>No</td><td>Head and chest tilt up, holds</td></tr>
+    <tr><td><code>wave</code></td><td>2 s</td><td>No</td><td>Right hand</td></tr>
+    <tr><td><code>point</code></td><td>1.5 s</td><td>No</td><td>Right hand points forward</td></tr>
+    <tr><td><code>pray</code></td><td>3 s</td><td>Yes</td><td>Hands together, head bowed</td></tr>
+    <tr><td><code>kneel</code> / <code>bow</code></td><td>2 s each</td><td>No</td><td>Respectful, slow</td></tr>
+    <tr><td><code>bless</code></td><td>2 s</td><td>No</td><td>Right hand raised in blessing</td></tr>
+    <tr><td><code>talk_gesture</code></td><td>3 s</td><td>Yes</td><td>Open hands, explaining</td></tr>
+    <tr><td><code>sing</code></td><td>3 s</td><td>Yes</td><td>For Saint Yared: chest up, gentle sway, with sistrum</td></tr>
+  </tbody></table></div>
+  <p>Push every action into the NLA editor (or mark it with a fake user) so the exporter includes all of them.</p>
+</div></section>
+
+<section class="band" id="props"><div class="wrap">
+  <h2>Props and companions: separate files</h2>
+  <div class="grid2">
+    <div><ul>
+      <li>Props are their own <code>.glb</code> files with the grip point at the origin, so they snap to <code>RightHandSocket</code>.</li>
+      <li>Same clay look, same scale (1 unit = 1 m).</li>
+      <li>Animals (horse, lions, dragon) follow the same rules, with their own skeleton and actions: <code>idle</code>, <code>walk</code>, plus specials (<code>rear</code> for the horse, <code>lie_down</code> for lions).</li>
+    </ul></div>
+    <div class="box"><b>File names</b><p style="margin:.4em 0 0"><code>saint_yared_v01.glb</code><br><code>prop_sistrum_v01.glb</code><br><code>animal_horse_white_v01.glb</code><br>Raise the number (v02, v03) for each new delivery; never overwrite.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="export"><div class="wrap">
+  <h2>Export: one .glb that opens in a free viewer</h2>
+  <ol>
+    <li>File → Export → <b>glTF 2.0 (.glb)</b>.</li>
+    <li>Include: selected objects; Transform: <b>+Y Up</b> on.</li>
+    <li>Data: Mesh (Apply Modifiers, UVs, Normals), Materials export, Shape Keys on, Skinning on.</li>
+    <li>Animation: on, <b>Actions / NLA tracks</b>, sampling rate 24, "Always sample animations" on.</li>
+    <li>Compression: off for the first test (we can add it later).</li>
+    <li>Drag the file into <a href="https://gltf-viewer.donmccurdy.com/">gltf-viewer.donmccurdy.com</a>: check that it stands upright, faces you, plays every action, and the shape keys move.</li>
+    <li>Target size: under 10 MB per character.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="cast"><div class="wrap">
+  <h2>First cast, in order</h2>
+  <div class="tbl"><table class="stack"><thead><tr><th>Character</th><th>Must have</th><th>Props and companions</th></tr></thead><tbody>
+    <tr><td><span lang="am">ቅዱስ ያሬድ</span> Saint Yared (child and adult)</td><td>White netela with red and gold border; child version for the caterpillar story</td><td>Sistrum (tsenatsel), prayer staff (mequamia), three birds</td></tr>
+    <tr><td><span lang="am">ቅዱስ ጊዮርጊስ</span> Saint George</td><td>Red cloak, calm brave face</td><td>White horse, spear, a dragon that is not too scary</td></tr>
+    <tr><td><span lang="am">አቡነ ተክለ ሃይማኖት</span> Abune Teklehaimanot</td><td>Monk's robes; the advisor decides how to show the wings</td><td>Hand cross, the rope from his cave story</td></tr>
+    <tr><td><span lang="am">አቡነ ገብረ መንፈስ ቅዱስ</span> Abune Gebre Menfes Kidus</td><td>Long white hair and beard, gentle eyes</td><td>A lion and a leopard</td></tr>
+    <tr><td><span lang="am">ጎበዝ</span> Gobez the gelada</td><td>Playful story buddy; never appears inside holy scenes</td><td>None</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+  <h2>Delivery checklist for each character</h2>
+  <button class="copy" id="copy">Copy checklist</button> <span id="copied" aria-live="polite"></span>
+  <ul class="chk" id="list">
+    <li>Concept approved by the church advisor (date and name noted)</li>
+    <li>1 unit = 1 m, origin between the feet, facing −Y, transforms applied</li>
+    <li>15k–40k triangles, Principled BSDF materials, textures 2048 px or less</li>
+    <li>Bones named as listed, including LeftEye/RightEye and hand sockets</li>
+    <li>All shape keys present and named exactly</li>
+    <li>All actions present, 24 fps, walk and idle in place and looping</li>
+    <li>Exported as .glb with +Y up, opens and plays in the free glTF viewer</li>
+    <li>File named saint_name_vNN.glb, under 10 MB</li>
+    <li>Turntable screenshot (front, side, back) sent with the file</li>
+  </ul>
+</div></section>
+</main>
+<footer class="band top"><div class="wrap"><p style="margin:0">Shekla (ሸክላ) · version 1 of this guide · questions go to the Shekla team.</p></div></footer>
+<script>
+{
+const b=document.getElementById('copy'),out=document.getElementById('copied');
+b.addEventListener('click',async()=>{const t=[...document.querySelectorAll('#list li')].map(l=>'[ ] '+l.textContent).join('\n');
+ try{await navigator.clipboard.writeText(t);out.textContent='Copied'}catch(e){out.textContent='Copy failed; select the list instead'}});
+}
+</script>
+</body>
+</html>

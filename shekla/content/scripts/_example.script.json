@@ -1,0 +1,108 @@
+{
+ "_note": "FORMAT EXAMPLE ONLY. The story text is deliberately left as placeholders: every Shekla script is written by a person from a chosen source book, never generated. This file shows how a writer marks who does what in each line so the coverage check can list missing animations before production starts.",
+ "format": "shekla.script/0.1",
+ "id": "_example-elder-and-the-child",
+ "title": {
+  "en": "[title from source]",
+  "am": "[ርዕስ]"
+ },
+ "writer": "[name]",
+ "sources": [
+  {
+   "id": "src1",
+   "title": "[book title, edition]",
+   "ref": "[chapter, pages]",
+   "rights": "pending"
+  }
+ ],
+ "setting": "village-courtyard",
+ "cast": [
+  {
+   "id": "elder",
+   "character": "abune-gebre-menfes-kidus"
+  },
+  {
+   "id": "child",
+   "character": "saint-yared-child"
+  },
+  {
+   "id": "lion",
+   "character": "lion"
+  }
+ ],
+ "beats": [
+  {
+   "en": "[sentence 1, as written by the writer]",
+   "am": "[ዓረፍተ ነገር 1]",
+   "source": "src1",
+   "page": "[p. ]",
+   "actions": [
+    {
+     "who": "elder",
+     "do": "sit_idle"
+    },
+    {
+     "who": "child",
+     "do": "walk"
+    }
+   ]
+  },
+  {
+   "en": "[sentence 2]",
+   "am": "[ዓረፍተ ነገር 2]",
+   "source": "src1",
+   "page": "[p. ]",
+   "actions": [
+    {
+     "who": "child",
+     "do": "pull_beard",
+     "with": "elder"
+    },
+    {
+     "who": "elder",
+     "face": "surprise"
+    }
+   ]
+  },
+  {
+   "en": "[sentence 3]",
+   "am": "[ዓረፍተ ነገር 3]",
+   "source": "src1",
+   "page": "[p. ]",
+   "actions": [
+    {
+     "who": "elder",
+     "do": "laugh"
+    },
+    {
+     "who": "lion",
+     "do": "lie_down"
+    },
+    {
+     "who": "elder",
+     "face": "smile_open"
+    }
+   ]
+  },
+  {
+   "en": "[sentence 4]",
+   "am": "[ዓረፍተ ነገር 4]",
+   "source": "src1",
+   "page": "[p. ]",
+   "actions": [
+    {
+     "who": "elder",
+     "do": "bless"
+    },
+    {
+     "who": "child",
+     "do": "bow"
+    },
+    {
+     "who": "elder",
+     "effect": "holy_light"
+    }
+   ]
+  }
+ ]
+}

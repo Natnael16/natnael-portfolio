@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Shekla">
+  <title>Shekla</title>
+  <defs>
+    <!-- matte clay: soft light from top left, tiny surface grain -->
+    <radialGradient id="pot" cx="38%" cy="34%" r="75%">
+      <stop offset="0" stop-color="#e0774a"/>
+      <stop offset=".55" stop-color="#c4572e"/>
+      <stop offset="1" stop-color="#8f3a1c"/>
+    </radialGradient>
+    <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="1.3" lighting-color="#fff" result="l">
+        <feDistantLight azimuth="225" elevation="55"/>
+      </feDiffuseLighting>
+      <feComposite in="l" in2="SourceGraphic" operator="in" result="lc"/>
+      <feBlend in="SourceGraphic" in2="lc" mode="multiply"/>
+    </filter>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="#f4e6cc"/>
+  <g filter="url(#grain)">
+    <!-- straw ring the pot sits on -->
+    <ellipse cx="100" cy="166" rx="44" ry="9" fill="#e6b23a"/>
+    <!-- spout -->
+    <path d="M128 122 Q152 112 160 84" fill="none" stroke="#a8461f" stroke-width="13" stroke-linecap="round"/>
+    <!-- handle -->
+    <path d="M90 62 C64 60 52 84 58 112" fill="none" stroke="#a8461f" stroke-width="9" stroke-linecap="round"/>
+    <!-- body and neck -->
+    <path d="M91 40 L109 40 C107 54 106 66 110 76 C136 84 150 104 147 128 C144 152 124 166 100 166 C76 166 56 152 53 128 C50 104 64 84 90 76 C94 66 93 54 91 40 Z" fill="url(#pot)"/>
+    <!-- rim -->
+    <ellipse cx="100" cy="40" rx="14" ry="5" fill="#a8461f"/>
+    <!-- incised band, like hand-decorated pottery -->
+    <path d="M58 116 L66 108 L74 116 L82 108 L90 116 L98 108 L106 116 L114 108 L122 116 L130 108 L138 116 L143 111" fill="none" stroke="#f4e6cc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  </g>
+  <!-- the story rising like steam -->
+  <path d="M100 30 C92 24 108 18 100 10" fill="none" stroke="#c4572e" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <circle cx="112" cy="20" r="3" fill="#e6b23a"/>
+  <circle cx="87" cy="16" r="2.4" fill="#e6b23a"/>
+</svg>

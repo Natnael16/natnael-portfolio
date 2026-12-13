@@ -1,0 +1,446 @@
+{
+ "about": "The Shekla action vocabulary: every movement, expression and effect the studio can show. A script may only use what is here. Anything new becomes a clip request to the animator BEFORE the episode is scheduled. Status: stand-in = the clay stand-in can do it now; requested = asked of the 3D artist; delivered = in the artist's models; planned = needed for upcoming scripts.",
+ "version": "0.1",
+ "humanoid": {
+  "core": {
+   "idle": {
+    "desc": "Breathing, small weight shift",
+    "loop": true,
+    "status": "stand-in"
+   },
+   "walk": {
+    "desc": "Calm walk in place; the player moves the body along the path",
+    "loop": true,
+    "status": "stand-in"
+   },
+   "sit_down": {
+    "desc": "Sit cross-legged on the ground, 1.1 s",
+    "loop": false,
+    "status": "stand-in"
+   },
+   "sit_idle": {
+    "desc": "Sitting, breathing",
+    "loop": true,
+    "status": "stand-in"
+   },
+   "stand_up": {
+    "desc": "From sitting to standing, 0.9 s",
+    "loop": false,
+    "status": "stand-in"
+   },
+   "look_up": {
+    "desc": "Head and chest tilt up and hold",
+    "loop": false,
+    "status": "stand-in"
+   },
+   "wave": {
+    "desc": "Right hand waves, 2 s",
+    "loop": false,
+    "status": "stand-in"
+   },
+   "point": {
+    "desc": "Right hand points forward and holds",
+    "loop": false,
+    "status": "stand-in"
+   },
+   "pray": {
+    "desc": "Hands together, head bowed",
+    "loop": true,
+    "status": "stand-in"
+   },
+   "kneel": {
+    "desc": "Kneel slowly",
+    "loop": false,
+    "status": "stand-in"
+   },
+   "bow": {
+    "desc": "Respectful bow and back up, 2 s",
+    "loop": false,
+    "status": "stand-in"
+   },
+   "bless": {
+    "desc": "Right hand raised in blessing, 2 s",
+    "loop": false,
+    "status": "stand-in"
+   },
+   "talk_gesture": {
+    "desc": "Open hands, explaining",
+    "loop": true,
+    "status": "stand-in"
+   },
+   "sing": {
+    "desc": "Chest up, gentle sway (Saint Yared)",
+    "loop": true,
+    "status": "stand-in"
+   }
+  },
+  "extended": {
+   "run": {
+    "desc": "Run in place",
+    "loop": true,
+    "status": "planned"
+   },
+   "jump": {
+    "desc": "Small jump of joy",
+    "loop": false,
+    "status": "planned"
+   },
+   "fall_down": {
+    "desc": "Trip and fall softly (never violent)",
+    "loop": false,
+    "status": "planned"
+   },
+   "get_up": {
+    "desc": "Get up from the ground",
+    "loop": false,
+    "status": "planned"
+   },
+   "pick_up": {
+    "desc": "Bend and pick an object from the ground into RightHandSocket",
+    "loop": false,
+    "status": "planned"
+   },
+   "carry": {
+    "desc": "Walk carrying an object in both hands",
+    "loop": true,
+    "status": "planned"
+   },
+   "give": {
+    "desc": "Hold an object out to someone",
+    "loop": false,
+    "status": "planned"
+   },
+   "cry": {
+    "desc": "Gentle crying, shoulders shake (no tears effect needed)",
+    "loop": true,
+    "status": "planned"
+   },
+   "laugh": {
+    "desc": "Laugh, shoulders bounce",
+    "loop": true,
+    "status": "planned"
+   },
+   "sleep": {
+    "desc": "Lying asleep, breathing",
+    "loop": true,
+    "status": "planned"
+   },
+   "wake_up": {
+    "desc": "Wake and sit up",
+    "loop": false,
+    "status": "planned"
+   },
+   "prostrate": {
+    "desc": "Full prostration (sigdet) and rise",
+    "loop": false,
+    "status": "planned"
+   },
+   "hold_cross": {
+    "desc": "Hand cross held up in front",
+    "loop": true,
+    "status": "planned"
+   },
+   "read_book": {
+    "desc": "Seated, turning pages of a book prop",
+    "loop": true,
+    "status": "planned"
+   },
+   "ride_horse": {
+    "desc": "Seated on the horse rig; pairs with horse walk/trot",
+    "loop": true,
+    "status": "planned",
+    "needs": [
+     "horse rig",
+     "Saddle socket on horse"
+    ]
+   },
+   "spear_thrust": {
+    "desc": "Saint George's spear thrust, stylised, no blood",
+    "loop": false,
+    "status": "planned",
+    "needs": [
+     "spear prop in RightHandSocket"
+    ]
+   }
+  }
+ },
+ "paired": {
+  "_about": "Two characters touching. Both clips are animated together in one Blender file, at a fixed distance, so hands meet exactly. The player places the second actor relative to the first using the pair anchor.",
+  "pull_beard": {
+   "desc": "One character tugs another's beard; the beard stretches and springs back",
+   "roles": {
+    "puller": "pull_beard_A",
+    "pulled": "pull_beard_B"
+   },
+   "distance_m": 0.55,
+   "status": "planned",
+   "needs": [
+    "beard bones on the pulled character: Beard, Beard1, Beard2",
+    "hand contact on Beard1"
+   ]
+  },
+  "hug": {
+   "desc": "Two characters embrace",
+   "roles": {
+    "a": "hug_A",
+    "b": "hug_B"
+   },
+   "distance_m": 0.35,
+   "status": "planned"
+  },
+  "hand_over": {
+   "desc": "One gives an object, the other takes it; the prop moves from one hand socket to the other at the hand-off frame",
+   "roles": {
+    "giver": "hand_over_A",
+    "taker": "hand_over_B"
+   },
+   "distance_m": 0.7,
+   "status": "planned"
+  },
+  "lift_child": {
+   "desc": "An adult lifts a child up",
+   "roles": {
+    "adult": "lift_child_A",
+    "child": "lift_child_B"
+   },
+   "distance_m": 0.3,
+   "status": "planned"
+  },
+  "lead_by_hand": {
+   "desc": "Walk together holding hands",
+   "roles": {
+    "leader": "lead_by_hand_A",
+    "follower": "lead_by_hand_B"
+   },
+   "distance_m": 0.5,
+   "status": "planned"
+  }
+ },
+ "face": {
+  "blink_L": {
+   "desc": "Left eyelid closed",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "blink_R": {
+   "desc": "Right eyelid closed",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "smile": {
+   "desc": "Warm closed smile",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "smile_open": {
+   "desc": "Big open smile",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "sad": {
+   "desc": "Corners down, inner brows up",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "surprise": {
+   "desc": "Brows up, eyes wide, small open mouth",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "mouth_open": {
+   "desc": "Mouth open (oh!, singing, calling)",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "brow_up": {
+   "desc": "Curious",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "brow_down": {
+   "desc": "Concentrating, worried",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "eyes_closed_peace": {
+   "desc": "Calm closed eyes for prayer",
+   "loop": false,
+   "status": "stand-in"
+  },
+  "blink": {
+   "desc": "Both eyes closed (player also blinks automatically)",
+   "loop": false,
+   "status": "stand-in"
+  }
+ },
+ "rig_features": {
+  "beard": {
+   "desc": "Beard bones Beard > Beard1 > Beard2 so beards can sway, be stroked or pulled",
+   "for": [
+    "abune-gebre-menfes-kidus",
+    "abune-teklehaimanot",
+    "elders"
+   ],
+   "status": "planned"
+  },
+  "cloak": {
+   "desc": "Two to four cloak bones so capes swing when walking or riding",
+   "for": [
+    "saint-george"
+   ],
+   "status": "planned"
+  },
+  "wings": {
+   "desc": "Wing bones; how the wings of Abune Teklehaimanot are shown is decided by the church advisor first",
+   "for": [
+    "abune-teklehaimanot",
+    "angels"
+   ],
+   "status": "planned"
+  },
+  "tail": {
+   "desc": "Tail bones for animals",
+   "for": [
+    "gobez",
+    "lion",
+    "horse"
+   ],
+   "status": "planned"
+  }
+ },
+ "creatures": {
+  "caterpillar": {
+   "idle": {
+    "desc": "Gentle wiggle on the trunk",
+    "loop": true,
+    "status": "stand-in"
+   },
+   "climb": {
+    "desc": "Inch upward; driven by the height control",
+    "loop": true,
+    "status": "stand-in"
+   },
+   "fall": {
+    "desc": "Drop down the trunk, wiggling",
+    "loop": false,
+    "status": "stand-in"
+   }
+  },
+  "horse": {
+   "idle": {
+    "desc": "Stand, tail swish",
+    "loop": true,
+    "status": "planned"
+   },
+   "walk": {
+    "desc": "Walk",
+    "loop": true,
+    "status": "planned"
+   },
+   "trot": {
+    "desc": "Trot",
+    "loop": true,
+    "status": "planned"
+   },
+   "rear": {
+    "desc": "Rear up on hind legs",
+    "loop": false,
+    "status": "planned"
+   }
+  },
+  "lion": {
+   "idle": {
+    "desc": "Sit, breathing",
+    "loop": true,
+    "status": "planned"
+   },
+   "walk": {
+    "desc": "Walk",
+    "loop": true,
+    "status": "planned"
+   },
+   "lie_down": {
+    "desc": "Lie down calmly beside a saint",
+    "loop": false,
+    "status": "planned"
+   },
+   "nuzzle": {
+    "desc": "Rub head against a person, friendly",
+    "loop": false,
+    "status": "planned"
+   }
+  },
+  "bird": {
+   "fly": {
+    "desc": "Flap and glide",
+    "loop": true,
+    "status": "planned"
+   },
+   "perch": {
+    "desc": "Sit on a branch",
+    "loop": true,
+    "status": "planned"
+   },
+   "sing": {
+    "desc": "Beak opens, chest puffs",
+    "loop": true,
+    "status": "planned"
+   }
+  },
+  "gelada": {
+   "idle": {
+    "desc": "Sit, look around",
+    "loop": true,
+    "status": "planned"
+   },
+   "laugh": {
+    "desc": "Lip flip and bounce",
+    "loop": false,
+    "status": "planned"
+   },
+   "point": {
+    "desc": "Points at the screen when asking",
+    "loop": false,
+    "status": "planned"
+   },
+   "wave": {
+    "desc": "Waves hello",
+    "loop": false,
+    "status": "planned"
+   }
+  }
+ },
+ "effects": {
+  "_about": "All effects are clay-styled shapes, not realistic simulations: realistic fire, water and smoke are slow on phones and TVs and break the handmade look.",
+  "holy_light": {
+   "desc": "Soft golden rays from above, made of translucent clay cards",
+   "loop": false,
+   "status": "planned"
+  },
+  "clay_fire": {
+   "desc": "Flames as wobbling orange and yellow clay tongues",
+   "loop": true,
+   "status": "planned"
+  },
+  "water_ripple": {
+   "desc": "Sculpted water surface with moving ring ripples",
+   "loop": true,
+   "status": "planned"
+  },
+  "rain": {
+   "desc": "Small clay drops falling on twos",
+   "loop": true,
+   "status": "planned"
+  },
+  "dust_puff": {
+   "desc": "Puff of clay dust on a fall or a stamp",
+   "loop": false,
+   "status": "planned"
+  },
+  "sparkle": {
+   "desc": "Small star sparkles for a miracle moment",
+   "loop": false,
+   "status": "planned"
+  }
+ }
+}

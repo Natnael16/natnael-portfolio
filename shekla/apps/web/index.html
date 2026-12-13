@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shekla · Ethiopian stories, shaped by hand</title>
+<meta name="description" content="Saints, Bible stories and folktales for children, told in a handmade 3D clay world. Amharic and English, on phones and the family TV.">
+<meta name="claude:search" content="Website preview for Shekla (ሸክላ), a children's app telling Ethiopian Orthodox saints' stories, Bible stories and folktales in a handmade 3D clay world in Amharic and English. Shows the jebena logo, a playable clay episode, how stories are made from books with church review, the interactive story buddy, Sunday-school use, a clay calendar and a story-submission form. Similar to a kids' media brand landing page.">
+<link rel="icon" href="shekla-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Noto+Sans+Ethiopic:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --cream:light-dark(#f7ecd8,#1b120b);--paper:light-dark(#fffaf0,#261a10);--ink:light-dark(#2b160b,#f7ecd8);--soft:light-dark(#6b5040,#cdb69c);
+ --line:light-dark(#e8d5b0,#47331f);--terra:#c4572e;--terra-ink:light-dark(#a8461f,#f08a5d);--gold:#e6b23a;--green:#6e9a44;--sky1:light-dark(#f6b766,#4a2a14);--sky2:light-dark(#ffe2a8,#2c1c10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+:lang(am),.am{font-family:"Noto Sans Ethiopic",sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;line-height:1.05;margin:0 0 .35em;font-weight:900}
+h1{font-size:clamp(40px,7vw,80px)}h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:22px;font-weight:800}
+p{max-width:62ch}
+a{color:var(--terra-ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--terra);color:#fff;font:800 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #8f3a1c}
+.btn:active{translate:0 3px;box-shadow:0 3px 0 #8f3a1c}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:0 6px 0 var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2f6fb5;outline-offset:3px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:900 26px Fraunces,serif;font-variation-settings:"SOFT" 100}
+.logo img{width:42px;height:42px}
+.logo small{font:700 16px "Noto Sans Ethiopic";color:var(--soft)}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:10px 12px;border-radius:99px}
+.top nav a:hover{background:var(--paper)}
+.lang{display:flex;border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);font:800 14px Nunito,sans-serif;min-height:40px;padding:0 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--terra);color:#fff}
+@media(max-width:820px){.top nav{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%,var(--cream));padding:clamp(36px,6vw,80px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--ink)}
+.hero .am-line{font:700 clamp(20px,2.4vw,26px)/1.4 "Noto Sans Ethiopic";color:var(--terra-ink);margin:-.2em 0 .6em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 8px}
+.phone{justify-self:center;width:min(100%,330px);aspect-ratio:9/16;border-radius:34px;padding:10px;background:#2b160b;box-shadow:0 30px 60px -25px #000a;position:relative;z-index:1}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;background:#000}
+.hills{display:block;width:100%;height:auto;margin-top:-40px;position:relative}
+
+/* promises */
+.promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:clamp(28px,5vw,48px) 0}
+.promise{background:var(--paper);border-radius:22px;padding:18px 20px;border:2px solid var(--line)}
+.promise b{display:block;font:800 19px Fraunces,serif;margin-bottom:2px}
+.promise span{color:var(--soft);font-size:15px}
+
+section.band{padding:clamp(40px,7vw,88px) 0}
+.kicker{font-weight:800;color:var(--terra-ink);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin:0 0 8px}
+
+/* story cards */
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px;margin-top:22px}
+.story{background:var(--paper);border-radius:24px;overflow:hidden;border:2px solid var(--line);display:flex;flex-direction:column}
+.story .pic{aspect-ratio:4/5;background:var(--terra);position:relative;overflow:hidden}
+.story .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.story .pic.soon{display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e0774a,#c4572e 55%,#8f3a1c)}
+.story .pic.soon.g{background:radial-gradient(circle at 35% 30%,#93bf62,#6e9a44 55%,#466a26)}
+.story .pic.soon.b{background:radial-gradient(circle at 35% 30%,#f2cf6b,#e6b23a 55%,#a47a1c)}
+.story .pic.soon .glyph{font:900 96px "Noto Sans Ethiopic";color:#fff9;text-shadow:0 4px 0 #0002}
+.story .tag{position:absolute;left:12px;top:12px;background:#fffaf0;color:#2b160b;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:800}
+.story .txt{padding:14px 16px 18px}
+.story h3{font-size:20px;margin:0}
+.story .am{color:var(--soft);font-size:15px;margin:2px 0 6px}
+.story p{margin:0;font-size:15px;color:var(--soft)}
+
+/* how it's made */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:24px;counter-reset:s}
+.step{position:relative;background:var(--paper);border-radius:22px;padding:22px 20px 18px;border:2px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:18px;width:36px;height:36px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font:900 18px Fraunces,serif;box-shadow:0 3px 0 #8f3a1c}
+.step b{display:block;font:800 19px Fraunces,serif;margin:6px 0 4px}
+.step p{margin:0;font-size:15px;color:var(--soft)}
+
+/* split rows */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.shot{width:min(100%,340px);justify-self:center;border-radius:28px;box-shadow:0 24px 50px -24px #000a;display:block}
+ul.ticks{padding:0;list-style:none}
+ul.ticks li{padding-left:30px;position:relative;margin:8px 0}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--green)}
+
+/* calendar */
+.cal{background:#2b160b;color:#f7ecd8;border-radius:32px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+@media(max-width:820px){.cal{grid-template-columns:1fr}}
+.cal h2{color:#ffd84a}.cal p{color:#e8d5b0}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.months div{background:#4a2a14;border-radius:12px;padding:10px 4px;text-align:center;font:700 14px "Noto Sans Ethiopic";color:#f7ecd8}
+.months div:nth-child(3n+1){background:#c4572e}.months div:nth-child(4n+2){background:#6e9a44}
+
+/* forms */
+form{display:grid;gap:12px;max-width:560px}
+label{font-weight:800;font-size:15px}
+input,textarea{width:100%;font:500 16px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.fine{font-size:14px;color:var(--soft)}
+.note{min-height:1.5em;font-weight:700;color:var(--green)}
+
+footer{background:var(--paper);border-top:1px solid var(--line);padding:32px 0;margin-top:40px;font-size:15px;color:var(--soft)}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="clay"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDiffuseLighting surfaceScale="1.2" lighting-color="#fff"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+</svg>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="shekla-mark.svg" alt="">Shekla <small>ሸክላ</small></a>
+  <nav aria-label="Main"><a href="#stories" data-i="nav1">Stories</a><a href="#made" data-i="nav2">How it's made</a><a href="#parishes" data-i="nav3">For Sunday schools</a><a href="#share" data-i="nav4">Share a story</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button aria-pressed="true" data-l="en">EN</button><button aria-pressed="false" data-l="am" lang="am">አማ</button></div>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-i="h1">Ethiopian stories, shaped by hand.</h1>
+      <p class="am-line" lang="am" data-hide-am>የኢትዮጵያ ታሪኮች፣ በእጅ የተሠሩ።</p>
+      <p class="lead" data-i="lead">Saints, Bible stories and the folktales grandparents told, for children aged 3 to 10. A handmade clay world in Amharic and English, on phones and the family TV.</p>
+      <div class="cta"><a class="btn" href="#join" data-i="cta1">Join the waitlist</a><a class="btn ghost" href="#watch" data-i="cta2">Watch Yared's story</a></div>
+    </div>
+    <div class="phone" id="watch"><video src="media/yared-and-the-caterpillar.mp4" poster="media/smile.jpg" controls playsinline preload="metadata" aria-label="Yared and the Caterpillar, a 29-second clay story with Amharic narration"></video></div>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#clay)"><path d="M0 120 C180 40 360 40 560 100 C760 160 900 70 1080 60 C1240 52 1360 90 1440 110 V170 H0Z" fill="#86a94a"/><path d="M0 150 C220 100 420 110 640 140 C860 170 1080 110 1440 130 V170 H0Z" fill="#6e9a44"/></g></svg>
+</section>
+
+<div class="wrap">
+  <div class="promises">
+    <div class="promise"><b data-i="p1">Written from the books</b><span data-i="p1s">Every sentence comes from the Synaxarium, the lives of the saints or a trusted collection.</span></div>
+    <div class="promise"><b data-i="p2">Reviewed by the church</b><span data-i="p2s">A church advisor approves each saint and each script before we start.</span></div>
+    <div class="promise"><b data-i="p3">Handmade clay, no AI video</b><span data-i="p3s">Characters sculpted by an Ethiopian artist, animated like real stop-motion.</span></div>
+    <div class="promise"><b data-i="p4">Amharic and English</b><span data-i="p4s">Switch language any time. Captions in both.</span></div>
+  </div>
+</div>
+
+<section class="band" id="stories"><div class="wrap">
+  <p class="kicker" data-i="k1">Stories</p>
+  <h2 data-i="h2a">The first stories in the studio</h2>
+  <div class="stories">
+    <article class="story"><div class="pic"><img src="media/caterpillar.jpg" alt="A red clay caterpillar climbing a tree trunk"><span class="tag" data-i="t1">Preview</span></div><div class="txt"><h3>Yared and the Caterpillar</h3><p class="am" lang="am">ያሬድና ትሏ</p><p data-i="s1">A boy who found his lessons too hard learns from a tiny caterpillar that never gives up.</p></div></article>
+    <article class="story"><div class="pic soon"><span class="glyph" aria-hidden="true">ጊ</span><span class="tag" data-i="t2">In the studio</span></div><div class="txt"><h3>Saint George and the White Horse</h3><p class="am" lang="am">ቅዱስ ጊዮርጊስ</p><p data-i="s2">The brave saint of Ethiopia's churches, told gently for young children.</p></div></article>
+    <article class="story"><div class="pic soon g"><span class="glyph" aria-hidden="true">ገ</span><span class="tag" data-i="t2b">In the studio</span></div><div class="txt"><h3>Abune Gebre Menfes Kidus</h3><p class="am" lang="am">አቡነ ገብረ መንፈስ ቅዱስ</p><p data-i="s3">The holy father who lived in peace with the lions and leopards of the wilderness.</p></div></article>
+    <article class="story"><div class="pic soon b"><span class="glyph" aria-hidden="true">ተ</span><span class="tag" data-i="t2c">In the studio</span></div><div class="txt"><h3>The Lion's Whiskers</h3><p class="am" lang="am">የአንበሳው ጢም</p><p data-i="s4">An Ethiopian folktale about patience, love and winning a child's heart.</p></div></article>
+  </div>
+</div></section>
+
+<section class="band" id="made" style="background:var(--paper)"><div class="wrap">
+  <p class="kicker" data-i="k2">How it's made</p>
+  <h2 data-i="h2b">A work of art, not a content machine</h2>
+  <p data-i="madeP">We don't let AI write our stories or draw our characters. People do: a writer, a church advisor, an Ethiopian 3D artist and a narrator. Our own software puts their work together in a clay world.</p>
+  <div class="steps">
+    <div class="step"><b data-i="st1">The book</b><p data-i="st1p">We start from a trusted source: the Synaxarium, a saint's life, the Bible, or a published folktale. Every line keeps its page number.</p></div>
+    <div class="step"><b data-i="st2">The writer</b><p data-i="st2p">A writer retells it for children in Amharic and English, adding nothing that isn't in the source.</p></div>
+    <div class="step"><b data-i="st3">The church</b><p data-i="st3p">Our church advisor approves the script and how each saint looks, before any animation starts.</p></div>
+    <div class="step"><b data-i="st4">The clay world</b><p data-i="st4p">Hand-sculpted characters act out every line in time with the narrator's voice, animated on twos like real clay.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <img class="shot" src="media/question.jpg" alt="The story paused, with Gobez the gelada asking: Will the caterpillar give up? Two answers to choose from." loading="lazy">
+  <div>
+    <p class="kicker" data-i="k3">Watch, then think</p>
+    <h2 data-i="h2c">Gobez asks, your child answers</h2>
+    <p data-i="gobP">Gobez the gelada is the story buddy. At one or two moments our writers choose, the story pauses and Gobez asks a question: what will happen next, or how a character feels. Then the story carries on.</p>
+    <ul class="ticks">
+      <li data-i="g1">Questions written by our team, never an open chat</li>
+      <li data-i="g2">Works with a TV remote</li>
+      <li data-i="g3">Parents can turn questions off</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="parishes" style="background:var(--paper)"><div class="wrap split">
+  <div>
+    <p class="kicker" data-i="k4">For Sunday schools</p>
+    <h2 data-i="h2d">Bring the saints to class</h2>
+    <p data-i="parP">Classroom mode plays on a projector, pauses for discussion, and comes with a one-page lesson for each story. Free for our first 20 parishes, in return for honest feedback.</p>
+    <a class="btn" href="#join" data-i="parB">Ask for parish access</a>
+  </div>
+  <img class="shot" src="media/sitting.jpg" alt="Clay Yared sitting under the big tree" loading="lazy" style="aspect-ratio:9/12;object-fit:cover">
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="cal">
+    <div>
+      <p class="kicker" style="color:#ffd84a" data-i="k5">Coming for Enkutatash</p>
+      <h2 data-i="h2e">The 2020 clay calendar</h2>
+      <p data-i="calP">Thirteen months, one saint each, on the Ethiopian calendar. Feast days marked, every picture from our clay world. For the new year 2020 (September 2027).</p>
+    </div>
+    <div class="months" lang="am" aria-label="The thirteen Ethiopian months">
+      <div>መስከረም</div><div>ጥቅምት</div><div>ኅዳር</div><div>ታኅሣሥ</div><div>ጥር</div><div>የካቲት</div><div>መጋቢት</div><div>ሚያዝያ</div><div>ግንቦት</div><div>ሰኔ</div><div>ሐምሌ</div><div>ነሐሴ</div><div>ጳጉሜን</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="share" style="background:var(--paper)"><div class="wrap split">
+  <div>
+    <p class="kicker" data-i="k6">Your family's stories</p>
+    <h2 data-i="h2f">Share a story your grandmother told</h2>
+    <p data-i="shareP">A folktale from your village, or a story of a saint your family loves? Send it. Our writer will research it, and if it becomes an episode, your family is thanked by name.</p>
+  </div>
+  <form id="shareForm">
+    <label for="story" data-i="f1">The story</label>
+    <textarea id="story" name="story" required></textarea>
+    <label for="who" data-i="f2">Your name (optional)</label>
+    <input id="who" name="who" autocomplete="name">
+    <button class="btn" type="submit" data-i="f3">Send to Shekla</button>
+    <p class="note" aria-live="polite"></p>
+    <p class="fine" data-i="f4">Only our team reads these.</p>
+  </form>
+</div></section>
+
+<section class="band" id="join"><div class="wrap split">
+  <div>
+    <h2 data-i="h2g">Be one of the first 500 families</h2>
+    <p data-i="joinP">Founding families keep their launch price for as long as they subscribe, and get the first episodes before anyone else.</p>
+  </div>
+  <form id="joinForm">
+    <label for="email" data-i="j1">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <button class="btn" type="submit" data-i="j2">Join the waitlist</button>
+    <p class="note" aria-live="polite"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#" style="font-size:20px"><img src="shekla-mark.svg" alt="" style="width:32px;height:32px">Shekla <small>ሸክላ</small></a>
+  <span data-i="foot">Stories shaped by hand in Addis Ababa.</span>
+  <span>Preview site · 2026</span>
+</div></footer>
+
+<script>
+{
+const AM = {
+  nav1:'ታሪኮች', nav2:'እንዴት ይሠራል', nav3:'ለሰንበት ትምህርት ቤት', nav4:'ታሪክ ያካፍሉ',
+  h1:'የኢትዮጵያ ታሪኮች፣ በእጅ የተሠሩ።',
+  lead:'የቅዱሳን፣ የመጽሐፍ ቅዱስና አያቶቻችን ይነግሩን የነበሩ ተረቶች፣ ከ3 እስከ 10 ዓመት ለሆኑ ልጆች። በእጅ የተሠራ የሸክላ ዓለም፣ በአማርኛና በእንግሊዝኛ፣ በስልክና በቤተሰብ ቴሌቪዥን።',
+  cta1:'ይመዝገቡ', cta2:'የያሬድን ታሪክ ይመልከቱ',
+  p1:'ከመጻሕፍት የተወሰደ', p1s:'እያንዳንዱ ዓረፍተ ነገር ከስንክሳር፣ ከገድላትና ከታመኑ መጻሕፍት ነው።',
+  p2:'በቤተ ክርስቲያን የተገመገመ', p2s:'የቤተ ክርስቲያን አማካሪያችን እያንዳንዱን ቅዱስና ጽሑፍ ያጸድቃሉ።',
+  p3:'በእጅ የተሠራ ሸክላ', p3s:'ገጸ ባሕርያቱ በኢትዮጵያዊ ባለሙያ ተቀርጸዋል።',
+  p4:'አማርኛና እንግሊዝኛ', p4s:'ቋንቋውን በማንኛውም ጊዜ ይቀይሩ።',
+  k1:'ታሪኮች', h2a:'በስቱዲዮ ያሉ የመጀመሪያ ታሪኮች', t1:'ቅድመ እይታ', t2:'በዝግጅት ላይ', t2b:'በዝግጅት ላይ', t2c:'በዝግጅት ላይ',
+  k2:'እንዴት ይሠራል', h2b:'የጥበብ ሥራ እንጂ የይዘት ፋብሪካ አይደለም',
+  st1:'መጽሐፉ', st2:'ጸሐፊው', st3:'ቤተ ክርስቲያን', st4:'የሸክላው ዓለም',
+  k3:'ተመልከቱ፣ አስቡ', h2c:'ጎበዝ ይጠይቃል፣ ልጅዎ ይመልሳል',
+  k4:'ለሰንበት ትምህርት ቤት', h2d:'ቅዱሳኑን ወደ ክፍል ያምጡ', parB:'ለደብር ይጠይቁ',
+  k5:'ለእንቁጣጣሽ', h2e:'የ2020 የሸክላ ቀን መቁጠሪያ',
+  k6:'የቤተሰብዎ ታሪኮች', h2f:'አያትዎ የነገሩዎትን ታሪክ ያካፍሉ', f1:'ታሪኩ', f2:'ስምዎ (አማራጭ)', f3:'ለሸክላ ይላኩ',
+  h2g:'ከመጀመሪያዎቹ 500 ቤተሰቦች አንዱ ይሁኑ', j1:'ኢሜይል', j2:'ይመዝገቡ',
+  foot:'በአዲስ አበባ በእጅ የተሠሩ ታሪኮች።'
+};
+const EN = {};
+document.querySelectorAll('[data-i]').forEach(el => EN[el.dataset.i] = el.textContent);
+const setLang = (l) => {
+  document.documentElement.lang = l === 'am' ? 'am' : 'en';
+  document.querySelectorAll('[data-i]').forEach(el => { const k = el.dataset.i; el.textContent = (l === 'am' && AM[k]) || EN[k]; el.classList.toggle('am', l === 'am' && !!AM[k]); });
+  document.querySelectorAll('[data-hide-am]').forEach(el => el.hidden = l === 'am');
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+};
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+// Preview only: nothing is sent or stored.
+for (const f of document.querySelectorAll('form')) f.addEventListener('submit', e => {
+  e.preventDefault();
+  f.querySelector('.note').textContent = 'Thank you. This is a preview: nothing was sent. Sign-up opens with the launch.';
+});
+}
+</script>
+</body>
+</html>
